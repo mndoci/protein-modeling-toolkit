@@ -8,12 +8,11 @@ on:
 jobs:
   ssa:
     name: ssa (Python ${{ matrix.python-version }})
-    # Pinned: ubuntu-latest (26.04) has no Python 3.9 build for setup-python.
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.9", "3.12"]
+        python-version: ["3.10", "3.12"]
     defaults:
       run:
         working-directory: secondary-structure-analysis

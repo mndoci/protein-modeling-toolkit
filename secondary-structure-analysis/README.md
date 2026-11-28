@@ -44,7 +44,7 @@ and β bridges/ladders, producing per-residue codes `H G I E B` plus coil (`-`)
 
 ## Install
 
-Requires Python ≥ 3.9. Install into a virtual environment:
+Requires Python ≥ 3.10. Install into a virtual environment:
 
 ```bash
 cd secondary-structure-analysis

@@ -10,7 +10,7 @@ tests and README, so you can install and use one without the others.
 
 | Tool | What it does | Tech |
 |------|--------------|------|
-| [`secondary-structure-analysis/`](secondary-structure-analysis/) | Command-line tool (`ssa`) that reads a PDB or mmCIF file and reports per-residue secondary structure (helix / sheet / coil) plus summary percentages. Pure-Python DSSP-style assignment -- no external binaries. | Python 3.9+, Biopython |
+| [`secondary-structure-analysis/`](secondary-structure-analysis/) | Command-line tool (`ssa`) that reads a PDB or mmCIF file and reports per-residue secondary structure (helix / sheet / coil) plus summary percentages. Pure-Python DSSP-style assignment -- no external binaries. | Python 3.10+, Biopython |
 | [`molecular-viewer/`](molecular-viewer/) | Browser-based 3D structure viewer. Open one of 8 bundled samples, fetch any PDB ID from RCSB, or drop in a `.pdb` / `.cif` file. Cartoon, stick, sphere, line and surface styles; colour by chain, secondary structure or rainbow; hover labels, a colour legend, light/dark mode, PNG export and shareable links. **[Live demo](https://foldscape.bio/)** | React, Vite, TypeScript, 3Dmol.js |
 
 ### Molecular viewer: see it live
@@ -31,7 +31,7 @@ git clone https://github.com/mndoci/protein-modeling-toolkit.git
 cd protein-modeling-toolkit
 ```
 
-**Secondary structure analysis** (needs Python 3.9 or newer):
+**Secondary structure analysis** (needs Python 3.10 or newer):
 
 ```bash
 cd secondary-structure-analysis
@@ -75,7 +75,7 @@ cd molecular-viewer && npm ci && npm test
 ```
 
 GitHub Actions currently runs the `secondary-structure-analysis` tests (Python
-3.9 and 3.12) on every push and pull request to `main`. The
+3.10 and 3.12) on every push and pull request to `main`. The
 `molecular-viewer` tests are run locally for now.
 
 ## License

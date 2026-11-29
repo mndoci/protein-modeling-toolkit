@@ -74,9 +74,10 @@ cd secondary-structure-analysis && pip install -e ".[dev]" && python -m pytest -
 cd molecular-viewer && npm ci && npm test
 ```
 
-GitHub Actions currently runs the `secondary-structure-analysis` tests (Python
-3.10 and 3.12) on every push and pull request to `main`. The
-`molecular-viewer` tests are run locally for now.
+GitHub Actions runs on every push and pull request to `main`. It runs the
+`secondary-structure-analysis` tests on Python 3.10 and 3.12, and type-checks,
+tests and builds `molecular-viewer` on Node 22. Amplify also runs the viewer
+tests before each deploy and stops the deploy if any fail.
 
 ## License
 

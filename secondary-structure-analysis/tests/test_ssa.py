@@ -138,7 +138,7 @@ def test_chy_strands_land_in_sheet_records(chy_result):
 
 def test_adjacent_unrelated_bridges_are_not_strand(monkeypatch):
     # Two forced antiparallel bridges with incompatible partners: (idx 1,6) and
-    # (idx 2,9). Sequence-adjacent bridge centres 1,2 must NOT be promoted to E;
+    # (idx 2,9). Sequence-adjacent bridge centers 1,2 must NOT be promoted to E;
     # they are isolated bridges -> B.
     res = []
     for k in range(13):
@@ -227,7 +227,7 @@ def _agreement(pdb_path, boundary_tolerance=False):
     short 3-10/pi segments (e.g. crambin's C-terminal 3-10 at 42-44), so a
     correct DSSP-style assigner legitimately disagrees by ~1 residue at each
     boundary. With ``boundary_tolerance`` a mismatch is forgiven when an
-    immediate sequence neighbour in the reference carries the predicted state
+    immediate sequence neighbor in the reference carries the predicted state
     (i.e. the element is present, shifted by one). This still fails hard on the
     real regressions this suite guards against -- e.g. the reversed-direction
     C0 bug drops 3CHY strand agreement far below any of these thresholds.
@@ -281,7 +281,7 @@ def test_chain_gap_breaks_continuity():
     residues = st.residues
     # residues[2] is SER 3, residues[3] is VAL 50 across a coordinate break.
     assert assign_mod.is_peptide_contiguous(residues[2], residues[3]) is False
-    # And a true covalent neighbour is contiguous.
+    # And a true covalent neighbor is contiguous.
     assert assign_mod.is_peptide_contiguous(residues[0], residues[1]) is True
 
 

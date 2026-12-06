@@ -14,7 +14,7 @@ interface Props {
 }
 
 /**
- * Bottom bar: one-click style and colour choices plus ligand / water
+ * Bottom bar: one-click style and color choices plus ligand / water
  * switches. The button groups are real radio inputs, so arrow keys move
  * between choices and screen readers announce them as a group.
  */

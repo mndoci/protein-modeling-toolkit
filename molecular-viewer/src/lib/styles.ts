@@ -1,4 +1,4 @@
-/** Map the UI's style / colour choices onto 3Dmol.js style operations. */
+/** Map the UI's style / color choices onto 3Dmol.js style operations. */
 
 export const REPRESENTATIONS = ['cartoon', 'stick', 'sphere', 'line', 'surface'] as const;
 export type Representation = (typeof REPRESENTATIONS)[number];
@@ -14,7 +14,7 @@ export const REPRESENTATION_LABELS: Record<Representation, string> = {
   surface: 'Surface',
 };
 
-/** Short labels for the display bar's colour buttons. */
+/** Short labels for the display bar's color buttons. */
 export const COLOR_SCHEME_LABELS: Record<ColorScheme, string> = {
   chain: 'Chain',
   secondary: 'Structure',
@@ -67,7 +67,7 @@ export const CHAIN_COLORS = [
 export const WATER_COLOR = '#5aa9e6';
 
 /**
- * Ligand colours by element: neutral grey carbons with the conventional
+ * Ligand colors by element: neutral gray carbons with the conventional
  * red oxygen / blue nitrogen, so cofactors stand out from the protein
  * without the default neon green.
  */
@@ -90,10 +90,10 @@ export function ligandColor(elem: string | undefined): string {
 }
 
 /**
- * Colour for an atom's secondary-structure code. 3Dmol tags the residues that
+ * Color for an atom's secondary-structure code. 3Dmol tags the residues that
  * form the head of a sheet arrow or the start of a helix tube with internal
- * codes, so those must map to the same colour as the rest of the element or
- * the arrowheads come out grey.
+ * codes, so those must map to the same color as the rest of the element or
+ * the arrowheads come out gray.
  */
 export function ssColor(ss: string | undefined): string {
   switch (ss) {
@@ -109,7 +109,7 @@ export function ssColor(ss: string | undefined): string {
   }
 }
 
-/** Colour for a chain, stable for a given chain order. */
+/** Color for a chain, stable for a given chain order. */
 export function chainColor(chain: string | undefined, chains: readonly string[]): string {
   const index = chain === undefined ? -1 : chains.indexOf(chain);
   return CHAIN_COLORS[(index < 0 ? 0 : index) % CHAIN_COLORS.length];
@@ -118,7 +118,7 @@ export function chainColor(chain: string | undefined, chains: readonly string[])
 const hex2 = (v: number) => Math.floor(v).toString(16).padStart(2, '0');
 
 /**
- * The colour 3Dmol's cartoon `color: 'spectrum'` gives at fraction `t` of the
+ * The color 3Dmol's cartoon `color: 'spectrum'` gives at fraction `t` of the
  * way from the N terminus (0) to the C terminus (1): its "sinebow" gradient,
  * run in reverse. Reproduced here so the legend and the surface match the
  * cartoon exactly (purple, blue, green, yellow, red).
@@ -157,10 +157,10 @@ export { WATER_RESN };
 
 const HET_NOT_WATER = { hetflag: true, not: { resn: NOT_LIGAND_RESN } };
 
-/** Residue-number range of the polymer, for rainbow colouring a surface. */
+/** Residue-number range of the polymer, for rainbow coloring a surface. */
 export type ResidueRange = readonly [number, number];
 
-/** 3Dmol colour options for one scheme. */
+/** 3Dmol color options for one scheme. */
 function colorSpec(
   scheme: ColorScheme,
   chains: readonly string[],
@@ -173,7 +173,7 @@ function colorSpec(
       return { colorfunc: (atom: { ss?: string }) => ssColor(atom.ss) };
     case 'spectrum':
       if (!range) return { color: 'spectrum' };
-      // Only cartoons understand 'spectrum'; everything else needs the colours spelled out.
+      // Only cartoons understand 'spectrum'; everything else needs the colors spelled out.
       return {
         colorfunc: (atom: { resi?: number }) => {
           const span = range[1] - range[0];
@@ -190,9 +190,9 @@ const cartoonStyle = (color: Record<string, unknown>) => ({
 
 /**
  * The AtomStyleSpec for the main representation. `range` is needed for
- * rainbow colouring of anything but a cartoon: 3Dmol only understands
+ * rainbow coloring of anything but a cartoon: 3Dmol only understands
  * `color: 'spectrum'` on cartoons, and silently falls back to element
- * colours elsewhere.
+ * colors elsewhere.
  */
 export function buildStyle(
   rep: Representation,
@@ -244,7 +244,7 @@ export function buildStyleOps(
     });
     if (showLigands) ops.push({ mode: 'set', sel: HET_NOT_WATER, style: LIGAND_STICKS });
   } else if (showLigands) {
-    // Other styles already draw ligands; just give them the ligand colours.
+    // Other styles already draw ligands; just give them the ligand colors.
     ops.push({
       mode: 'set',
       sel: HET_NOT_WATER,
@@ -262,7 +262,7 @@ export function buildStyleOps(
   return ops;
 }
 
-/** Same representation, different colouring. */
+/** Same representation, different coloring. */
 function recolor(style: Record<string, unknown>, color: Record<string, unknown>) {
   const out: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(style)) {

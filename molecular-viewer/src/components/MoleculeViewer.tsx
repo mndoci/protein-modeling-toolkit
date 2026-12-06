@@ -26,12 +26,12 @@ export interface MoleculeViewerHandle {
 interface Props {
   structure: LoadedStructure | null;
   display: DisplayOptions;
-  /** Chain IDs in file order; keeps "by chain" colours stable. */
+  /** Chain IDs in file order; keeps "by chain" colors stable. */
   chains: readonly string[];
-  /** Polymer residue numbers, for rainbow-colouring a surface. */
+  /** Polymer residue numbers, for rainbow-coloring a surface. */
   residueRange?: ResidueRange | null;
   theme: Theme;
-  /** Increment to re-centre the camera on the molecule. */
+  /** Increment to re-center the camera on the molecule. */
   resetSignal: number;
   /** Told when a molecular surface starts and finishes computing. */
   onSurfaceBusy?: (busy: boolean) => void;
@@ -41,7 +41,7 @@ interface Props {
 /**
  * Put the camera in its starting position: no leftover rotation from a
  * previous structure or from dragging, the structure's own initial turn (if
- * any), then centred and zoomed to fit the space the floating panels leave.
+ * any), then centered and zoomed to fit the space the floating panels leave.
  */
 function frame(viewer: Viewer, structure: LoadedStructure, stage: Element | null | undefined) {
   viewer.setView([0, 0, 0, 0, 0, 0, 0, 1]);

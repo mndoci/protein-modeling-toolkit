@@ -73,7 +73,7 @@ export function AboutDialog({ onClose }: Props) {
 
         <div className="modal-body">
           <p>
-            A 3D protein structure viewer that runs in your browser. Colour by secondary structure,
+            A 3D protein structure viewer that runs in your browser. Color by secondary structure,
             switch display styles, and save an image or a link to what you see.
           </p>
 

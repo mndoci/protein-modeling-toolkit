@@ -14,19 +14,19 @@ export interface Box {
 
 /** Gap kept between the molecule and a panel. */
 const MARGIN = 12;
-/** Width of the centre column, as a fraction of the stage, that panels are tested against. */
-const CENTRE_FRACTION = 0.3;
+/** Width of the center column, as a fraction of the stage, that panels are tested against. */
+const CENTER_FRACTION = 0.3;
 /** Never shrink by more than this, however crowded the screen. */
 const MIN_SCALE = 0.5;
 
 /**
  * Zoom factor (to apply after zoomTo(); below 1 zooms out) that keeps a
- * centred molecule clear of the panels at the top and bottom of the stage.
- * The view stays centred, so the larger of the two insets applies to both
+ * centered molecule clear of the panels at the top and bottom of the stage.
+ * The view stays centered, so the larger of the two insets applies to both
  * ends; 3Dmol's translate() works in depth-dependent units, so shifting the
- * centre by a pixel amount is not reliable.
+ * center by a pixel amount is not reliable.
  *
- * Only panels that reach into the centre column count: corner panels (info
+ * Only panels that reach into the center column count: corner panels (info
  * card and toolbar on a desktop, the legend) float beside the molecule, not
  * over it. A panel in the upper half pushes the band down; one in the lower
  * half pushes it up.
@@ -36,14 +36,14 @@ export function fitBetweenPanels(stage: Box, panels: readonly Box[]): number {
   const width = stage.right - stage.left;
   if (height <= 0 || width <= 0) return 1;
 
-  const centreX = (stage.left + stage.right) / 2;
-  const half = (width * CENTRE_FRACTION) / 2;
+  const centerX = (stage.left + stage.right) / 2;
+  const half = (width * CENTER_FRACTION) / 2;
   const midY = (stage.top + stage.bottom) / 2;
   let top = 0;
   let bottom = 0;
   for (const p of panels) {
     if (p.bottom <= p.top || p.right <= p.left) continue; // hidden
-    if (p.right <= centreX - half || p.left >= centreX + half) continue; // a corner panel
+    if (p.right <= centerX - half || p.left >= centerX + half) continue; // a corner panel
     if ((p.top + p.bottom) / 2 < midY) top = Math.max(top, p.bottom - stage.top + MARGIN);
     else bottom = Math.max(bottom, stage.bottom - p.top + MARGIN);
   }

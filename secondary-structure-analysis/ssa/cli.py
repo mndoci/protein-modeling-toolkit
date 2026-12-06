@@ -27,7 +27,7 @@ _PDB_ID_RE = re.compile(r"^[0-9][A-Za-z0-9]{3}$")
 
 
 def _validate_pdb_id(pdb_id: str) -> str:
-    """Normalise and validate a PDB id, or raise SystemExit with a clear error."""
+    """Normalize and validate a PDB id, or raise SystemExit with a clear error."""
     pdb_id = pdb_id.strip().upper()
     if not _PDB_ID_RE.match(pdb_id):
         raise SystemExit(

@@ -32,7 +32,7 @@ describe('sample catalogue', () => {
     expect(Object.keys(EXPECTED).sort()).toEqual(SAMPLES.map((s) => s.id).sort());
   });
 
-  it('shows variety: several colour schemes, multi-chain, ligands and a non-protein', () => {
+  it('shows variety: several color schemes, multi-chain, ligands and a non-protein', () => {
     const schemes = new Set(SAMPLES.map((s) => s.view.colorScheme));
     expect(schemes.size).toBeGreaterThanOrEqual(3);
     expect(SAMPLES.some((s) => EXPECTED[s.id].chains.length > 1)).toBe(true);

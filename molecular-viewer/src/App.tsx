@@ -1,4 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState, type DragEvent, type FormEvent } from 'react';
+import { AboutDialog } from './components/AboutDialog';
 import { DisplayBar } from './components/DisplayBar';
 import {
   CameraIcon,
@@ -53,6 +54,8 @@ interface AppProps {
 
 export default function App({ fetchImpl = fetch, initialSearch }: AppProps) {
   const [loaded, setLoaded] = useState<Loaded | null>(null);
+  const [aboutOpen, setAboutOpen] = useState(false);
+  const brandRef = useRef<HTMLButtonElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   /** What is loading right now, for the in-viewer indicator and the Fetch label. */
@@ -288,6 +291,11 @@ export default function App({ fetchImpl = fetch, initialSearch }: AppProps) {
     if (file) void openFile(file);
   }
 
+  function closeAbout() {
+    setAboutOpen(false);
+    brandRef.current?.focus();
+  }
+
   const shareable = loaded !== null && loaded.source.kind !== 'file';
   const heading = sample ? sample.name : (loaded?.structure.name ?? '');
 
@@ -300,15 +308,26 @@ export default function App({ fetchImpl = fetch, initialSearch }: AppProps) {
       onDrop={onDrop}
     >
       <header className="topbar">
-        <div className="brand">
-          <span className="logo" aria-hidden="true">
-            <LogoIcon />
-          </span>
-          <div>
-            <h1>Molecular Viewer</h1>
-            <p className="subtitle">protein-modeling-toolkit</p>
-          </div>
-        </div>
+        <h1 className="brand">
+          <button
+            ref={brandRef}
+            type="button"
+            className="brand-btn"
+            aria-haspopup="dialog"
+            title="About Molecular Viewer"
+            onClick={() => setAboutOpen(true)}
+          >
+            <span className="logo" aria-hidden="true">
+              <LogoIcon />
+            </span>
+            <span className="brand-text">
+              <span className="brand-title">Molecular Viewer</span>
+              <span className="subtitle" aria-hidden="true">
+                protein-modeling-toolkit
+              </span>
+            </span>
+          </button>
+        </h1>
 
         <SamplePicker
           currentId={sample?.id ?? null}
@@ -494,6 +513,7 @@ export default function App({ fetchImpl = fetch, initialSearch }: AppProps) {
           </div>
         ) : null}
       </main>
+      {aboutOpen ? <AboutDialog onClose={closeAbout} /> : null}
     </div>
   );
 }

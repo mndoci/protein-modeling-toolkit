@@ -777,4 +777,70 @@ describe('App', () => {
     setup();
     expect(screen.getByRole('alert')).toHaveTextContent(/does not support WebGL/);
   });
+
+  describe('About dialog', () => {
+    const brand = () => screen.getByRole('button', { name: 'Molecular Viewer' });
+    const dialog = () => screen.getByRole('dialog', { name: 'About Molecular Viewer' });
+
+    it('opens from the title, keeps the h1, and moves focus into the dialog', async () => {
+      const { user } = setup();
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+      expect(screen.getByRole('heading', { level: 1, name: 'Molecular Viewer' })).toContainElement(brand());
+      await user.click(brand());
+      expect(dialog()).toHaveAttribute('aria-modal', 'true');
+      expect(within(dialog()).getByRole('button', { name: 'Close' })).toHaveFocus();
+      expect(within(dialog()).getByText(`${SAMPLES.length} bundled sample structures`)).toBeInTheDocument();
+      expect(within(dialog()).getByRole('link', { name: 'GitHub repository' })).toHaveAttribute(
+        'href',
+        'https://github.com/mndoci/protein-modeling-toolkit',
+      );
+      expect(within(dialog()).getByRole('link', { name: 'Apache-2.0 license' })).toBeInTheDocument();
+      expect(screen.getByTestId('about-version')).toHaveTextContent(/^Version \d+\.\d+\.\d+ · built \d{4}-\d{2}-\d{2}$/);
+    });
+
+    it.each([
+      ['the Close button', async (user: User) => user.click(screen.getByRole('button', { name: 'Close' }))],
+      ['Escape', async (user: User) => user.keyboard('{Escape}')],
+      ['a click on the backdrop', async (user: User) => user.click(screen.getByTestId('about-backdrop'))],
+    ])('closes with %s and returns focus to the title', async (_name, close) => {
+      const { user } = setup();
+      await user.click(brand());
+      await close(user);
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+      expect(brand()).toHaveFocus();
+    });
+
+    it('stays open when the click lands inside the dialog', async () => {
+      const { user } = setup();
+      await user.click(brand());
+      await user.click(screen.getByRole('heading', { name: 'About Molecular Viewer' }));
+      expect(dialog()).toBeInTheDocument();
+    });
+
+    it('keeps Tab inside the dialog', async () => {
+      const { user } = setup();
+      await user.click(brand());
+      const links = within(dialog()).getAllByRole('link');
+      links[links.length - 1].focus();
+      await user.tab();
+      expect(within(dialog()).getByRole('button', { name: 'Close' })).toHaveFocus();
+      await user.tab({ shift: true });
+      expect(links[links.length - 1]).toHaveFocus();
+    });
+
+    it('does not touch the loaded structure, the camera or the URL', async () => {
+      const { user } = setup();
+      await loadSample(user);
+      const url = window.location.href;
+      const name = text('info-name');
+      viewerMock.zoomTo.mockClear();
+      createViewerMock.mockClear();
+      await user.click(brand());
+      await user.keyboard('{Escape}');
+      expect(window.location.href).toBe(url);
+      expect(text('info-name')).toBe(name);
+      expect(createViewerMock).not.toHaveBeenCalled();
+      expect(viewerMock.zoomTo).not.toHaveBeenCalled();
+    });
+  });
 });

@@ -8,14 +8,14 @@ const STAGE = box(0, 61, 1300, 800);
 const INFO_CARD = box(16, 77, 436, 192); // top left corner
 const TOOLS = box(1124, 77, 1284, 123); // top right corner
 const LEGEND = box(1140, 634, 1284, 716); // bottom right corner
-const DISPLAY_BAR = box(220, 737, 1080, 784); // bottom centre
+const DISPLAY_BAR = box(220, 737, 1080, 784); // bottom center
 
 describe('fitBetweenPanels', () => {
-  it('leaves the zoom alone when no panel reaches the centre', () => {
+  it('leaves the zoom alone when no panel reaches the center', () => {
     expect(fitBetweenPanels(STAGE, [INFO_CARD, TOOLS, LEGEND])).toBe(1);
   });
 
-  it('zooms out to clear the display bar at both ends of a centred view', () => {
+  it('zooms out to clear the display bar at both ends of a centered view', () => {
     const scale = fitBetweenPanels(STAGE, [INFO_CARD, TOOLS, LEGEND, DISPLAY_BAR]);
     // The bar's top is 63px above the stage bottom, plus a 12px gap.
     const inset = 800 - 737 + 12;
@@ -23,7 +23,7 @@ describe('fitBetweenPanels', () => {
     expect(scale).toBeLessThan(1);
   });
 
-  it('counts a top panel that spans the centre, as the info card does on a phone', () => {
+  it('counts a top panel that spans the center, as the info card does on a phone', () => {
     const stage = box(0, 56, 390, 844);
     const card = box(10, 66, 380, 200);
     const bar = box(10, 780, 380, 834);

@@ -20,7 +20,7 @@ import {
 
 const opts = (patch: Partial<DisplayOptions> = {}): DisplayOptions => ({ ...DEFAULT_DISPLAY, ...patch });
 
-/** The colour a built style would give an atom. */
+/** The color a built style would give an atom. */
 function paint(style: Record<string, unknown>, rep: string, atom: object): unknown {
   const spec = style[rep] as { colorfunc: (a: object) => string };
   return spec.colorfunc(atom);
@@ -33,8 +33,8 @@ describe('ssColor', () => {
     expect(ssColor('c')).toBe(SS_COLORS.coil);
   });
 
-  it("colours 3Dmol's internal arrow and tube codes like their parent element", () => {
-    // Without this, every arrowhead renders in the coil colour.
+  it("colors 3Dmol's internal arrow and tube codes like their parent element", () => {
+    // Without this, every arrowhead renders in the coil color.
     expect(ssColor('arrow start')).toBe(SS_COLORS.sheet);
     expect(ssColor('arrow end')).toBe(SS_COLORS.sheet);
     expect(ssColor('tube start')).toBe(SS_COLORS.helix);
@@ -45,7 +45,7 @@ describe('ssColor', () => {
     expect(ssColor('')).toBe(SS_COLORS.coil);
   });
 
-  it('uses three distinct colours', () => {
+  it('uses three distinct colors', () => {
     expect(new Set(Object.values(SS_COLORS)).size).toBe(3);
   });
 });
@@ -53,13 +53,13 @@ describe('ssColor', () => {
 describe('chainColor', () => {
   const chains = ['A', 'B', 'C'];
 
-  it('gives each chain its own colour, in file order', () => {
+  it('gives each chain its own color, in file order', () => {
     expect(chainColor('A', chains)).toBe(CHAIN_COLORS[0]);
     expect(chainColor('B', chains)).toBe(CHAIN_COLORS[1]);
     expect(chainColor('C', chains)).toBe(CHAIN_COLORS[2]);
   });
 
-  it('wraps around when there are more chains than colours', () => {
+  it('wraps around when there are more chains than colors', () => {
     const many = Array.from({ length: CHAIN_COLORS.length + 2 }, (_, i) => `c${i}`);
     expect(chainColor(many[CHAIN_COLORS.length], many)).toBe(CHAIN_COLORS[0]);
   });
@@ -97,13 +97,13 @@ describe('spectrumColor', () => {
 });
 
 describe('ligandColor', () => {
-  it('uses grey carbons with red oxygen and blue nitrogen, case-insensitively', () => {
+  it('uses gray carbons with red oxygen and blue nitrogen, case-insensitively', () => {
     expect(ligandColor('C')).toBe(LIGAND_ELEMENT_COLORS.C);
     expect(ligandColor('o')).toBe(LIGAND_ELEMENT_COLORS.O);
     expect(ligandColor('Fe')).toBe(LIGAND_ELEMENT_COLORS.FE);
   });
 
-  it('falls back to one colour for unknown or missing elements', () => {
+  it('falls back to one color for unknown or missing elements', () => {
     expect(ligandColor('XX')).toBe(ligandColor(undefined));
     expect(Object.values(LIGAND_ELEMENT_COLORS)).not.toContain(ligandColor('XX'));
   });
@@ -116,7 +116,7 @@ describe('buildStyle', () => {
     }
   });
 
-  it('spells out rainbow colours outside cartoons, which 3Dmol cannot do itself', () => {
+  it('spells out rainbow colors outside cartoons, which 3Dmol cannot do itself', () => {
     const style = buildStyle('stick', 'spectrum', [], [10, 20]);
     expect(paint(style, 'stick', { resi: 10 })).toBe(spectrumColor(0));
     expect(paint(style, 'stick', { resi: 15 })).toBe(spectrumColor(0.5));
@@ -129,19 +129,19 @@ describe('buildStyle', () => {
     });
   });
 
-  it('colours by secondary structure through the palette', () => {
+  it('colors by secondary structure through the palette', () => {
     const style = buildStyle('cartoon', 'secondary');
     expect(paint(style, 'cartoon', { ss: 'h' })).toBe(SS_COLORS.helix);
     expect(paint(style, 'cartoon', { ss: 'arrow start' })).toBe(SS_COLORS.sheet);
   });
 
-  it('colours by chain in the order the chains were given', () => {
+  it('colors by chain in the order the chains were given', () => {
     const style = buildStyle('stick', 'chain', ['B', 'A']);
     expect(paint(style, 'stick', { chain: 'B' })).toBe(CHAIN_COLORS[0]);
     expect(paint(style, 'stick', { chain: 'A' })).toBe(CHAIN_COLORS[1]);
   });
 
-  it('keeps representation-specific sizing alongside the colour', () => {
+  it('keeps representation-specific sizing alongside the color', () => {
     const fn = expect.any(Function);
     expect(buildStyle('stick', 'chain')).toEqual({ stick: { radius: 0.2, colorfunc: fn } });
     expect(buildStyle('sphere', 'chain')).toEqual({ sphere: { scale: 0.9, colorfunc: fn } });
@@ -165,7 +165,7 @@ describe('buildSurface', () => {
     }
   });
 
-  it('is a translucent polymer-only surface in the active colours', () => {
+  it('is a translucent polymer-only surface in the active colors', () => {
     const s = buildSurface(opts({ representation: 'surface', colorScheme: 'chain' }), ['A', 'B'])!;
     expect(s.sel).toEqual({ hetflag: false }); // ligands stay visible in their pockets
     expect(s.style.opacity).toBeGreaterThan(0.5);
@@ -174,7 +174,7 @@ describe('buildSurface', () => {
     expect(color).toBe(CHAIN_COLORS[1]);
   });
 
-  it('rainbow-colours a surface across the residue range', () => {
+  it('rainbow-colors a surface across the residue range', () => {
     const s = buildSurface(opts({ representation: 'surface', colorScheme: 'spectrum' }), [], [1, 101])!;
     const color = s.style.colorfunc as (a: object) => string;
     expect(color({ resi: 1 })).toBe(spectrumColor(0));
@@ -200,7 +200,7 @@ describe('buildStyleOps', () => {
     expect(shown.style).toEqual({ sphere: { radius: 0.3, color: '#5aa9e6' } });
   });
 
-  it('draws ligands over the cartoon as ball-and-stick in element colours', () => {
+  it('draws ligands over the cartoon as ball-and-stick in element colors', () => {
     const ligands = buildStyleOps(opts()).find((o) => o.sel.hetflag === true)!;
     expect(ligands.mode).toBe('set');
     expect(ligands.style).toBe(LIGAND_STICKS);
@@ -226,7 +226,7 @@ describe('buildStyleOps', () => {
     expect(ops.some((o) => o.sel.hetflag === true)).toBe(false);
   });
 
-  it('in non-cartoon styles, keeps the style but recolours ligands, and clears them when off', () => {
+  it('in non-cartoon styles, keeps the style but recolors ligands, and clears them when off', () => {
     const on = buildStyleOps(opts({ representation: 'stick', colorScheme: 'chain' }));
     const recolor = on.find((o) => o.sel.hetflag === true)!;
     expect(recolor.mode).toBe('set');
@@ -251,7 +251,7 @@ describe('buildStyleOps', () => {
     expect(stick.some((o) => o.sel.resn === NUCLEOTIDE_RESN)).toBe(false);
   });
 
-  it('recognises DNA and RNA residue names', () => {
+  it('recognizes DNA and RNA residue names', () => {
     expect(NUCLEOTIDE_RESN).toEqual(expect.arrayContaining(['DA', 'DC', 'DG', 'DT', 'A', 'U']));
   });
 });

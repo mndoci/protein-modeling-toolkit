@@ -8,7 +8,7 @@ import {
   type ColorScheme,
 } from '../lib/styles';
 
-/** At most this many chains are listed; the rest are summarised. */
+/** At most this many chains are listed; the rest are summarized. */
 const MAX_CHAINS = 8;
 
 interface Props {
@@ -24,7 +24,7 @@ function Swatch({ color }: { color: string }) {
 
 const GRADIENT = `linear-gradient(to right, ${[0, 0.25, 0.5, 0.75, 1].map(spectrumColor).join(', ')})`;
 
-/** Explains what the colours in the 3D view mean, for the active colour mode. */
+/** Explains what the colors in the 3D view mean, for the active color mode. */
 export function Legend({ scheme, chains, ligands }: Props) {
   const ids = chains.map((c) => c.id);
   return (

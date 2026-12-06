@@ -38,7 +38,7 @@ describe('App', () => {
     delete document.documentElement.dataset.theme;
   });
 
-  it('starts empty with accessible, labelled controls', () => {
+  it('starts empty with accessible, labeled controls', () => {
     setup();
     expect(screen.getByRole('heading', { level: 1, name: 'Molecular Viewer' })).toBeInTheDocument();
     expect(screen.getByLabelText('Open file')).toHaveAttribute('type', 'file');
@@ -134,7 +134,7 @@ describe('App', () => {
     });
   });
 
-  it("applies a sample's showcase view: hemoglobin is coloured by chain, with 4 chains", async () => {
+  it("applies a sample's showcase view: hemoglobin is colored by chain, with 4 chains", async () => {
     const { user } = setup();
     await loadSample(user, '4HHB');
 
@@ -144,7 +144,7 @@ describe('App', () => {
     expect(radio('Chain')).toBeChecked();
     expect(radio('Cartoon')).toBeChecked();
     expect(viewerMock.addModel).toHaveBeenCalledWith(expect.stringContaining('HEME'), 'pdb');
-    // The hemes are drawn as ball-and-stick in element colours.
+    // The hemes are drawn as ball-and-stick in element colors.
     expect(viewerMock.setStyle).toHaveBeenCalledWith(LIGAND_SEL, LIGAND_STICKS);
   });
 
@@ -196,7 +196,7 @@ describe('App', () => {
     expect(toggle('Water')).not.toBeChecked();
   });
 
-  it('restyles without reloading when style or colour changes', async () => {
+  it('restyles without reloading when style or color changes', async () => {
     const { user } = setup();
     await loadSample(user);
     viewerMock.addModel.mockClear();
@@ -244,7 +244,7 @@ describe('App', () => {
   });
 
   describe('legend', () => {
-    it('follows the colour mode', async () => {
+    it('follows the color mode', async () => {
       const { user } = setup();
       await loadSample(user, '4HHB');
       const legend = () => screen.getByTestId('legend');
@@ -344,7 +344,7 @@ describe('App', () => {
       delete (document as { fullscreenEnabled?: boolean }).fullscreenEnabled;
     });
 
-    it('re-centres the camera on Reset view', async () => {
+    it('re-centers the camera on Reset view', async () => {
       const { user } = setup();
       await loadSample(user);
       viewerMock.zoomTo.mockClear();

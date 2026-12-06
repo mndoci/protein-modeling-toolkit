@@ -166,8 +166,8 @@ def _candidate_pairs(residues: List[Residue]) -> Dict[int, List[int]]:
     within = d2 <= (_CA_CUTOFF * _CA_CUTOFF)
     for a in range(len(idx)):
         donor = idx[a]
-        neighbours = np.nonzero(within[a])[0]
-        out[donor] = [idx[b] for b in neighbours if idx[b] != donor]
+        neighbors = np.nonzero(within[a])[0]
+        out[donor] = [idx[b] for b in neighbors if idx[b] != donor]
     return out
 
 
@@ -305,7 +305,7 @@ def assign_secondary_structure(structure: Structure) -> List[str]:
     #   antiparallel bridge(i, j):
     #       [Hbond(i, j) and Hbond(j, i)]   or [Hbond(i-1, j+1) and Hbond(j-1, i+1)]
     #
-    # A bridge needs both partners' sequence neighbours present, and the two
+    # A bridge needs both partners' sequence neighbors present, and the two
     # partners must not be close in sequence *within the same covalent
     # segment* (the |i-j| < 3 exclusion applies only inside one segment).
     #
@@ -323,13 +323,13 @@ def assign_secondary_structure(structure: Structure) -> List[str]:
     for nh in range(n):
         for co in bonds[nh]:
             # A bridge(i, j) references bonds among {i-1,i,i+1} x {j-1,j,j+1};
-            # seed candidate centres from the bonded pair and its neighbours.
+            # seed candidate centers from the bonded pair and its neighbors.
             for a in (co - 1, co, co + 1):
                 for b in (nh - 1, nh, nh + 1):
                     if 0 <= a < n and 0 <= b < n and a < b:
                         cand.add((a, b))
 
-    def neighbours_ok(x: int) -> bool:
+    def neighbors_ok(x: int) -> bool:
         return x - 1 >= 0 and x + 1 < n and cont_next[x - 1] and cont_next[x]
 
     def same_segment_close(i: int, j: int) -> bool:
@@ -343,7 +343,7 @@ def assign_secondary_structure(structure: Structure) -> List[str]:
             continue
         if same_segment_close(i, j):
             continue
-        if not neighbours_ok(i) or not neighbours_ok(j):
+        if not neighbors_ok(i) or not neighbors_ok(j):
             continue
         parallel = (hb(i - 1, j) and hb(j, i + 1)) or (hb(j - 1, i) and hb(i, j + 1))
         antiparallel = (hb(i, j) and hb(j, i)) or (hb(i - 1, j + 1) and hb(j - 1, i + 1))

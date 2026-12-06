@@ -11,7 +11,7 @@ tests and README, so you can install and use one without the others.
 | Tool | What it does | Tech |
 |------|--------------|------|
 | [`secondary-structure-analysis/`](secondary-structure-analysis/) | Command-line tool (`ssa`) that reads a PDB or mmCIF file and reports per-residue secondary structure (helix / sheet / coil) plus summary percentages. Pure-Python DSSP-style assignment -- no external binaries. | Python 3.10+, Biopython |
-| [`molecular-viewer/`](molecular-viewer/) | Browser-based 3D structure viewer. Open one of 8 bundled samples, fetch any PDB ID from RCSB, or drop in a `.pdb` / `.cif` file. Cartoon, stick, sphere, line and surface styles; colour by chain, secondary structure or rainbow; hover labels, a colour legend, light/dark mode, PNG export and shareable links. **[Live demo](https://foldscape.bio/)** | React, Vite, TypeScript, 3Dmol.js |
+| [`molecular-viewer/`](molecular-viewer/) | Browser-based 3D structure viewer. Open one of 8 bundled samples, fetch any PDB ID from RCSB, or drop in a `.pdb` / `.cif` file. Cartoon, stick, sphere, line and surface styles; color by chain, secondary structure or rainbow; hover labels, a color legend, light/dark mode, PNG export and shareable links. **[Live demo](https://foldscape.bio/)** | React, Vite, TypeScript, 3Dmol.js |
 
 ### Molecular viewer: see it live
 
@@ -20,7 +20,7 @@ redeployed from `main` on every push. Here it is showing hemoglobin (click the
 image to open this view). More screenshots are in the
 [viewer's README](molecular-viewer/README.md#screenshots).
 
-[![The molecular viewer showing hemoglobin (4HHB) coloured by chain, with a hover label and the chain legend](molecular-viewer/docs/screenshots/hemoglobin-hover-dark.png)](https://foldscape.bio/?sample=4HHB)
+[![The molecular viewer showing hemoglobin (4HHB) colored by chain, with a hover label and the chain legend](molecular-viewer/docs/screenshots/hemoglobin-hover-dark.png)](https://foldscape.bio/?sample=4HHB)
 
 ## Quick start
 

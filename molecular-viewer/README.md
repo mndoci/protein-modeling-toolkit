@@ -11,7 +11,7 @@ Open it to see the viewer running: pick a sample from the **Sample** menu, or
 fetch any PDB ID. It's hosted on AWS Amplify and rebuilt automatically on
 every push to `main`, so it always matches this branch.
 
-[![Hemoglobin (4HHB) coloured by chain in dark mode, with a hover label on a residue and the chain legend](docs/screenshots/hemoglobin-hover-dark.png)](https://foldscape.bio/?sample=4HHB)
+[![Hemoglobin (4HHB) colored by chain in dark mode, with a hover label on a residue and the chain legend](docs/screenshots/hemoglobin-hover-dark.png)](https://foldscape.bio/?sample=4HHB)
 
 ## Screenshots
 
@@ -25,28 +25,28 @@ Taken from the live demo. Click any image to open that view there.
 | **Light mode:** the B-DNA double helix, turned side-on. | **Phones:** the controls stack and the display bar scrolls sideways. |
 
 The top image shows the hover label (`Chain C · PHE 98 · α-helix`) and the
-colour legend. Screenshots were rendered in headless Chromium with software
+color legend. Screenshots were rendered in headless Chromium with software
 graphics, so shading on a real GPU may look slightly different.
 
 ## Features
 
-- **Layout:** a slim top bar (sample menu, PDB ID search, **Open file**, light/dark toggle) and a full-window 3D view. An info card, a toolbar, a colour legend and a display bar float over the molecule.
+- **Layout:** a slim top bar (sample menu, PDB ID search, **Open file**, light/dark toggle) and a full-window 3D view. An info card, a toolbar, a color legend and a display bar float over the molecule.
 - **Load a structure** four ways:
   - pick one of **8 bundled samples** from the **Sample** menu in the top bar; each has a preview image and a one-line description, and loads as soon as you pick it (works offline),
   - type a 4-character PDB ID (e.g. `1UBQ`) to download it from [RCSB](https://www.rcsb.org/),
   - **Open file**, or drop a `.pdb` / `.ent` / `.cif` / `.mmcif` file anywhere on the page. The file is read in the browser and never uploaded.
   - open a shared link (see below).
 - **Info card:** name and description, plus chips for chains, residues, atoms, each ligand (e.g. `4 × HEM`), waters and file format.
-- **Legend:** explains the current colours: chains (with residue counts), helix/sheet/coil, or the N-to-C rainbow, plus the ligand element colours.
+- **Legend:** explains the current colors: chains (with residue counts), helix/sheet/coil, or the N-to-C rainbow, plus the ligand element colors.
 - **Hover labels:** point at the molecule to see e.g. `Chain A · HIS 87 · α-helix` or `Chain C · HEM 142 · ligand · atom FE`.
 - **Display bar:** one-click **Style** (Cartoon, Stick, Sphere, Line, Surface) and **Color** (Chain, Structure, Rainbow) buttons, and **Ligands** / **Water** switches.
-- **Surface style:** a translucent molecular surface over the cartoon, in the active colours. Ligands stay visible as sticks inside their pockets.
+- **Surface style:** a translucent molecular surface over the cartoon, in the active colors. Ligands stay visible as sticks inside their pockets.
 - **Toolbar:** Reset view, Save image (PNG), Copy share link, Full screen (where the browser supports it).
 - **Share links:** the link encodes the structure and display, e.g. `?sample=4HHB&style=surface&color=chain` or `?pdb=1UBQ`. Files opened from your computer cannot be shared by link. Unknown or malformed values in a link are ignored.
-- **Dark mode:** the sun/moon button. It starts from your operating-system setting, remembers your choice, and recolours the 3D background too.
-- **Polished cartoon:** round coils, arrowheads showing β-strand direction, smoother curves and a thin outline. Ligands use grey carbons with red oxygen and blue nitrogen.
+- **Dark mode:** the sun/moon button. It starts from your operating-system setting, remembers your choice, and recolors the 3D background too.
+- **Polished cartoon:** round coils, arrowheads showing β-strand direction, smoother curves and a thin outline. Ligands use gray carbons with red oxygen and blue nitrogen.
 - **Phones:** the top bar wraps, the display bar scrolls sideways, and the legend shrinks.
-- **Keyboard accessible:** the sample menu follows the standard listbox keys (arrows, Home/End, Enter, Escape), the style and colour groups are radio groups, focus outlines are shown, and errors and loading are announced to screen readers.
+- **Keyboard accessible:** the sample menu follows the standard listbox keys (arrows, Home/End, Enter, Escape), the style and color groups are radio groups, focus outlines are shown, and errors and loading are announced to screen readers.
 - Rotate (drag), zoom (scroll), pan (right-drag).
 
 ## Sample structures
@@ -59,10 +59,10 @@ and are loaded on demand, so they add nothing to the first page load.
 | --- | --- | --- |
 | 1CRN | Crambin | Smallest sample: two helices and a short β-sheet |
 | 1UBQ | Ubiquitin | α/β fold with β-strand arrowheads |
-| 1MBN | Myoglobin | All-helical protein, spectrum colouring, heme ligand |
-| 4HHB | Hemoglobin | Four chains coloured by chain, four hemes |
+| 1MBN | Myoglobin | All-helical protein, spectrum coloring, heme ligand |
+| 4HHB | Hemoglobin | Four chains colored by chain, four hemes |
 | 1EMA | GFP (green fluorescent protein) | β-barrel around a chromophore |
-| 1TIM | TIM (triose phosphate isomerase) | Two-subunit TIM barrel, spectrum colouring |
+| 1TIM | TIM (triose phosphate isomerase) | Two-subunit TIM barrel, spectrum coloring |
 | 1HSG | HIV-1 protease | Drug target with a bound inhibitor |
 | 1BNA | B-DNA | A nucleic acid: double helix with base pairs |
 
@@ -108,8 +108,8 @@ fake `fetch`. They cover:
 - **Samples:** every bundled sample loads and matches chain, residue and atom
   counts taken straight from its PDB file, plus its ligands and waters.
 - **RCSB fetching:** ID validation, the download URL, 404 / HTTP / network errors.
-- **Style mapping** for all 15 style x color combinations, the colour palettes
-  (including the arrowhead fix and the rainbow gradient), ligand element colours,
+- **Style mapping** for all 15 style x color combinations, the color palettes
+  (including the arrowhead fix and the rainbow gradient), ligand element colors,
   the ligand / water / DNA-base layers, and the surface.
 - **Hover labels** and **share links** (round trip, and rejection of bad values).
 - **Theme:** OS preference, saved choice, corrupt or blocked storage.
@@ -139,7 +139,7 @@ molecular-viewer/
     │   ├── MoleculeViewer.tsx         React wrapper around 3Dmol.js (hover, surface, snapshot)
     │   ├── SamplePicker.tsx           the Sample menu (listbox)
     │   ├── InfoCard.tsx / Legend.tsx  floating cards over the viewer
-    │   ├── DisplayBar.tsx             style / colour buttons + switches
+    │   ├── DisplayBar.tsx             style / color buttons + switches
     │   └── Icons.tsx
     ├── lib/
     │   ├── structure.ts               PDB / mmCIF summary parser (info card)
